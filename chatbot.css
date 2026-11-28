@@ -1,0 +1,345 @@
+/* ============================================================
+   국제태권도장 · 24시간 AI 상담 챗봇  chatbot.css
+   네이비 · 골드 톤 / 홈페이지 디자인 토큰(styles.css :root) 재사용
+   ============================================================ */
+
+.kjcb,
+.kjcb *{box-sizing:border-box}
+.kjcb{
+  position:fixed;
+  inset:0;
+  z-index:1700;
+  pointer-events:none;
+  font-family:var(--font,"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif);
+  -webkit-tap-highlight-color:transparent;
+}
+.kjcb[hidden],
+.kjcb.kjcb-hide{display:none !important}
+
+/* ---------- 플로팅 버튼 ---------- */
+.kjcb-launcher{
+  position:absolute;
+  right:22px;
+  bottom:22px;
+  pointer-events:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  height:58px;
+  padding:0 19px 0 8px;
+  border:0;
+  border-radius:999px;
+  background:linear-gradient(135deg,#e6c97f,#c8a24a);
+  color:#0a1730;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:-.01em;
+  cursor:pointer;
+  box-shadow:0 14px 32px rgba(10,23,48,.28),inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.kjcb-launcher:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(10,23,48,.32),inset 0 1px 0 rgba(255,255,255,.45)}
+.kjcb-launcher:active{transform:translateY(0) scale(.98)}
+.kjcb-launcher:focus-visible{outline:3px solid #0d1c38;outline-offset:3px}
+.kjcb-launcher .kjcb-ico{
+  width:42px;height:42px;
+  display:grid;place-items:center;
+  border-radius:999px;
+  background:#0d1c38;
+  color:#f3dca4;
+  font-size:21px;
+  line-height:1;
+  transition:transform .3s ease;
+}
+.kjcb-launcher .kjcb-label{white-space:nowrap}
+.kjcb-launcher .kjcb-ping{
+  position:absolute;right:8px;top:8px;
+  width:9px;height:9px;border-radius:999px;
+  background:#1e9e5a;box-shadow:0 0 0 2px #f3dca4;
+}
+.kjcb[data-open="1"] .kjcb-launcher .kjcb-ico{transform:rotate(90deg)}
+.kjcb[data-open="1"] .kjcb-launcher .kjcb-ping{display:none}
+
+/* ---------- 패널 ---------- */
+.kjcb-panel{
+  position:absolute;
+  right:22px;
+  bottom:92px;
+  width:394px;
+  max-width:calc(100vw - 44px);
+  height:600px;
+  max-height:calc(100dvh - 132px);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:#fff;
+  border-radius:20px;
+  pointer-events:auto;
+  box-shadow:0 30px 70px rgba(7,15,34,.34),0 0 0 1px rgba(10,23,48,.06);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(14px) scale(.985);
+  transform-origin:100% 100%;
+  transition:opacity .2s ease,transform .26s cubic-bezier(.22,1,.36,1),visibility .2s;
+}
+.kjcb[data-open="1"] .kjcb-panel{opacity:1;visibility:visible;transform:none}
+
+/* ---------- 헤더 ---------- */
+.kjcb-head{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 12px 12px 14px;
+  background:linear-gradient(135deg,#0d1c38 0%,#16294d 60%,#1b3260 100%);
+  color:#fff;
+}
+.kjcb-avatar{
+  width:40px;height:40px;
+  flex:0 0 auto;
+  display:grid;place-items:center;
+  border-radius:12px;
+  background:#fff;
+  overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,.25);
+}
+.kjcb-avatar img{width:100%;height:100%;object-fit:contain;display:block}
+.kjcb-head-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.kjcb-head-txt strong{font-size:15px;letter-spacing:-.02em}
+.kjcb-head-txt small{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#c9d6ea;margin-top:2px}
+.kjcb-head-txt .kjcb-live{width:6px;height:6px;border-radius:999px;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.18)}
+.kjcb-head-btn{
+  margin-left:auto;
+  width:34px;height:34px;
+  flex:0 0 auto;
+  display:grid;place-items:center;
+  border:0;border-radius:10px;
+  background:rgba(255,255,255,.1);
+  color:#fff;font-size:15px;cursor:pointer;
+  transition:background .18s;
+}
+.kjcb-head-btn:hover{background:rgba(255,255,255,.2)}
+.kjcb-head-btn:focus-visible{outline:2px solid #e3c477;outline-offset:2px}
+
+/* ---------- 대화 영역 ---------- */
+.kjcb-log{
+  flex:1 1 auto;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:16px 14px 8px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:linear-gradient(180deg,#f5f8fc 0%,#ffffff 240px);
+  scrollbar-width:thin;
+  scrollbar-color:#cdd6e4 transparent;
+}
+.kjcb-log::-webkit-scrollbar{width:7px}
+.kjcb-log::-webkit-scrollbar-thumb{background:#d5dde9;border-radius:99px}
+
+.kjcb-msg{
+  max-width:88%;
+  font-size:13.8px;
+  line-height:1.62;
+  letter-spacing:-.01em;
+  color:#1c2434;
+  animation:kjcbIn .24s ease both;
+}
+.kjcb-msg-bot{
+  align-self:flex-start;
+  padding:11px 13px;
+  background:#fff;
+  border:1px solid #e4e8f0;
+  border-radius:16px 16px 16px 5px;
+  box-shadow:0 2px 10px rgba(13,28,56,.05);
+}
+.kjcb-msg-user{
+  align-self:flex-end;
+  padding:10px 14px;
+  background:linear-gradient(135deg,#16294d,#0d1c38);
+  color:#fff;
+  border-radius:16px 16px 5px 16px;
+  font-weight:600;
+  box-shadow:0 6px 16px rgba(13,28,56,.18);
+}
+.kjcb-msg-bot p{margin:0}
+.kjcb-msg-bot p + p{margin-top:8px}
+.kjcb-msg-bot strong{color:#0d1c38;font-weight:800}
+.kjcb-msg-bot ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.kjcb-msg-bot ul li{position:relative;padding-left:13px}
+.kjcb-msg-bot ul li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:999px;background:#c8a24a}
+.kjcb-note{margin-top:9px !important;font-size:12.3px;color:#5c6779;line-height:1.55}
+
+/* 답변 안 바로가기 버튼 */
+.kjcb-links{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.kjcb-links a,
+.kjcb-links button{
+  display:flex;align-items:center;gap:8px;
+  width:100%;
+  padding:9px 11px;
+  border-radius:11px;
+  border:1px solid #dbe2ee;
+  background:#fff;
+  color:#16294d;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.2;
+  text-align:left;
+  text-decoration:none;
+  cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+}
+.kjcb-links a:hover,.kjcb-links button:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(13,28,56,.1)}
+.kjcb-links .kjcb-lk-em{font-size:14px;line-height:1;flex:0 0 auto}
+.kjcb-links a.kjcb-k-tel{background:linear-gradient(135deg,#e6c97f,#c8a24a);border-color:transparent;color:#0a1730}
+.kjcb-links a.kjcb-k-kakao{background:#fee500;border-color:#f2d900;color:#191919}
+.kjcb-links a.kjcb-k-naver{background:#03c75a;border-color:#03c75a;color:#fff}
+.kjcb-links a.kjcb-k-naver .kjcb-lk-em{font-weight:900}
+.kjcb-links a.kjcb-k-ghost{background:#f6f8fb}
+
+/* 타이핑 표시 */
+.kjcb-typing{align-self:flex-start;display:inline-flex;gap:4px;padding:13px 14px;background:#fff;border:1px solid #e4e8f0;border-radius:16px 16px 16px 5px}
+.kjcb-typing i{width:6px;height:6px;border-radius:999px;background:#b9c3d4;animation:kjcbDot 1s infinite ease-in-out}
+.kjcb-typing i:nth-child(2){animation-delay:.15s}
+.kjcb-typing i:nth-child(3){animation-delay:.3s}
+
+/* ---------- 빠른 질문 ---------- */
+.kjcb-chips{
+  flex:0 0 auto;
+  display:flex;
+  gap:6px;
+  padding:8px 12px 9px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  background:#fff;
+  border-top:1px solid #eef1f6;
+  scrollbar-width:none;
+}
+.kjcb-chips::-webkit-scrollbar{display:none}
+.kjcb-chips button{
+  flex:0 0 auto;
+  padding:7px 12px;
+  border:1px solid #dbe2ee;
+  border-radius:999px;
+  background:#f6f8fb;
+  color:#16294d;
+  font-family:inherit;
+  font-size:12.3px;
+  font-weight:700;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.kjcb-chips button:hover{border-color:#c8a24a;background:#fff8e6;color:#0d1c38}
+
+/* ---------- 상담 연결 바 ---------- */
+.kjcb-quick{
+  flex:0 0 auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  padding:0 12px 8px;
+  background:#fff;
+}
+.kjcb-quick a{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  height:34px;
+  border-radius:9px;
+  border:1px solid #dbe2ee;
+  background:#f8fafd;
+  color:#16294d;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  text-decoration:none;
+  transition:background .15s,border-color .15s;
+}
+.kjcb-quick a:hover{background:#eef3fb;border-color:#c3d0e5}
+.kjcb-quick a.kjcb-q-kakao{background:#fef8d1;border-color:#f3e58e;color:#5a4a00}
+.kjcb-quick a.kjcb-q-naver{background:#e9faf1;border-color:#b9ebcf;color:#0b6b3a}
+
+/* ---------- 입력 ---------- */
+.kjcb-form{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid #eef1f6;
+  background:#fff;
+}
+.kjcb-form input{
+  flex:1 1 auto;
+  min-width:0;
+  height:44px;
+  padding:0 15px;
+  border:1px solid #e4e8f0;
+  border-radius:999px;
+  background:#f4f7fb;
+  color:#1c2434;
+  font-family:inherit;
+  font-size:13.8px;
+  outline:none;
+  transition:border-color .15s,background .15s;
+}
+.kjcb-form input::placeholder{color:#8b95a7}
+.kjcb-form input:focus{border-color:#c8a24a;background:#fff;box-shadow:0 0 0 3px rgba(200,162,74,.14)}
+.kjcb-send{
+  flex:0 0 auto;
+  width:44px;height:44px;
+  display:grid;place-items:center;
+  border:0;border-radius:999px;
+  background:linear-gradient(135deg,#16294d,#0d1c38);
+  color:#f3dca4;
+  font-size:17px;
+  font-weight:900;
+  cursor:pointer;
+  transition:transform .15s,opacity .15s;
+}
+.kjcb-send:hover{transform:translateY(-1px)}
+.kjcb-send:disabled{opacity:.45;cursor:default;transform:none}
+.kjcb-foot{
+  flex:0 0 auto;
+  margin:0;
+  padding:0 12px 7px;
+  background:#fff;
+  font-size:10.7px;
+  color:#98a2b3;
+  text-align:center;
+  letter-spacing:-.01em;
+}
+
+/* ---------- 모션 ---------- */
+@keyframes kjcbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes kjcbDot{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+/* ---------- 모바일: 전체 화면 시트 ---------- */
+@media (max-width:600px){
+  .kjcb-launcher{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));height:54px;padding:0 16px 0 7px;font-size:14px}
+  .kjcb-launcher .kjcb-ico{width:40px;height:40px;font-size:19px}
+  .kjcb-panel{
+    left:0;right:0;top:0;bottom:0;
+    width:auto;max-width:none;
+    height:100%;max-height:none;
+    border-radius:0;
+    transform:translateY(24px);
+  }
+  .kjcb-head{padding-top:calc(12px + env(safe-area-inset-top))}
+  .kjcb-log{padding-top:14px}
+  body.kjcb-locked{overflow:hidden}
+}
+@media (max-width:380px){
+  .kjcb-launcher .kjcb-label{display:none}
+  .kjcb-launcher{padding:0 8px}
+}
+
+/* ---------- 접근성: 모션 최소화 ---------- */
+@media (prefers-reduced-motion:reduce){
+  .kjcb-launcher,.kjcb-panel,.kjcb-msg,.kjcb-links a,.kjcb-links button{transition:none !important;animation:none !important}
+  .kjcb-typing i{animation:none}
+}
