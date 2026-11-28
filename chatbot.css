@@ -331,6 +331,8 @@
   }
   .kjcb-head{padding-top:calc(12px + env(safe-area-inset-top))}
   .kjcb-log{padding-top:14px}
+  /* 전체 화면으로 열렸을 때는 플로팅 버튼이 입력창을 가리지 않도록 숨깁니다. */
+  .kjcb[data-open="1"] .kjcb-launcher{display:none}
   body.kjcb-locked{overflow:hidden}
 }
 @media (max-width:380px){
