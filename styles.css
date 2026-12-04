@@ -239,6 +239,19 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 .notice-body{font-size:.9rem;color:var(--muted);white-space:pre-line}
 .notice-more{text-align:center;margin-top:22px}
 
+/* ---------- FAQ ---------- */
+.faq-list{display:grid;gap:12px;max-width:860px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);transition:.2s}
+.faq-item[open]{border-color:#c9d5e8;box-shadow:var(--shadow-md)}
+.faq-item summary{display:flex;align-items:center;gap:8px;padding:18px 22px;font-weight:800;font-size:1rem;color:var(--navy-800);letter-spacing:-.01em;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";margin-left:auto;color:var(--gold-deep);font-weight:900;font-size:1.25rem;line-height:1}
+.faq-item[open] summary::after{content:"−"}
+.faq-item summary:hover{background:#f7f9fc;border-radius:14px}
+.faq-q{color:var(--gold-deep);font-weight:900}
+.faq-a{padding:0 22px 20px;font-size:.92rem;color:var(--muted);line-height:1.75}
+.faq-a a{color:var(--navy-800);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
 /* apply */
 .apply-section{background:linear-gradient(160deg,#0d1c38,#13264a);color:#fff}
 .apply-section .section-desc{color:#b9c6da}
