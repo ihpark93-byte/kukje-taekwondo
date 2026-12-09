@@ -460,8 +460,8 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 /* ---------- 1관 태권도 + 2관 멀티 스포츠 ---------- */
 .zone-section{background:linear-gradient(180deg,#eef4fa 0%,#f7fafd 55%,#ffffff 100%)}
 .zone-grid{display:grid;gap:18px}
-.zone-card{background:#fff;border:1px solid var(--line);border-top:6px solid #1f6fa8;border-radius:16px;padding:26px 24px;box-shadow:var(--shadow-sm);transition:.2s}
-.zone-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.zone-card{background:#fff;border:1px solid #dde5f0;border-top:7px solid #1f6fa8;border-radius:16px;padding:28px 26px;box-shadow:0 8px 24px rgba(13,28,56,.07);transition:.2s}
+.zone-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,28,56,.14)}
 .zone-card-multi{border-top-color:#e8622a}
 .zone-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .zone-badge{background:#1f6fa8;color:#fff;font-weight:900;font-size:.88rem;padding:6px 14px;border-radius:10px;letter-spacing:.02em;white-space:nowrap}
